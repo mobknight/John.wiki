@@ -18,3 +18,22 @@ HI, MY NAME IS JOHN.
 ssh 계정@주소 "명령어1;명령어2;명령어3"
 ```
 - 로그인시 상세 debug 정보 확인 옵션 : `ssh -vvv`
+
+# sort
+```
+sort <filename>
+cat <filename> | sort
+```
+- 파일 내용 정렬
+
+# uniq
+```
+uniq <filename>
+cat <filename> | uniq
+```
+- 중복되는 행(바로 아래에 동일 내용이 반복되는 행)을 1줄로 표기
+- 따라서 동일한 내용이 바로 아래에 존재하지 않으면 중복으로 인식하지 않아 여러 번 표시됨
+- sort 명령어와 함께 활용하여 파일 내용에 대한 중복 제거 가능
+```
+sort <filename> | uniq
+```
