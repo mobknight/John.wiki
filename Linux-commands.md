@@ -6,8 +6,8 @@
 # tr
 - `translate`의 약자로, stdin으로 받은 내용의 일부를 변경함.
 ```
-$ echo "Hi, my name is John." | tr [:upper:]
-
+$ echo "Hi, my name is John." | tr [:lower:] [:upper:]
+HI, MY NAME IS JOHN.
 ```
 
 # ssh
