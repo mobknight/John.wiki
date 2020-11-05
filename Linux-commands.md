@@ -27,10 +27,17 @@ ssh 계정@주소 "명령어1;명령어2;명령어3"
 - 로그인시 상세 debug 정보 확인 옵션 : `ssh -vvv`
 
 # xargs
-- 내용을 인자로 받아서 각 행에 대해 커맨드 실행
+- 내용을 인자로 받아서, 각 행에 대해 커맨드 실행
 ```
-xargs 
+$ cat abcd.txt
+abcd.txt
+download/efgh.jpg
+directory1/directory2/hijklmn.xlsx
+
+$ cat abcd.txt | xargs -t -I % scp % john@192.168.10.1:/home/john/%
 ```
+- `-I` 뒤에 나오는 문자는 각 행에서 인자로 받은 내용임. 즉 abcd.txt의 3줄을 순서대로 받아서, scp 뒤에 % 표기된 곳에 치환하여 줌.
+- `-t` 옵션은 각 커맨드를 화면에 보여주면서 처리
 
 # printf
 - echo와 동일하나, wc -m 했을 때 잡히는 마지막 라인브레이크가 없음.
