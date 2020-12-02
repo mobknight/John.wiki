@@ -10,3 +10,27 @@ set shiftwidth=4  " Shiftwidth를 4칸으로 설정
 set ruler         " 가장 아래 줄에 라인/컬럼 수 표시
 set backspace=indent,eol,start   " 백스페이스 설정
 ```
+
+# 파일시스템 관련
+## 신규 디스크 추가
+추가된 디바이스 확인
+```
+$ fdisk -l
+```
+fdisk 해당 디바이스 => 신규 파티션 생성
+```
+$ fdisk /dev/sdx
+Command (m for help): n
+이후 내용은 default대로 진행
+```
+
+파티션 타입을 Linux LVM으로 변경
+```
+Command (m for help): t
+Hex code (type L to list all codes): 8e
+```
+
+저장
+```
+Command (m for help): w
+```
