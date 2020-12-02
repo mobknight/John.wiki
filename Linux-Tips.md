@@ -34,3 +34,25 @@ Hex code (type L to list all codes): 8e
 ```
 Command (m for help): w
 ```
+
+Physical Volume, Volume Group, Logical Volume 생성 or 확장
+```
+$ pvs
+$ pvcreate /dev/sdx1
+$ vgs
+$ vgextend vgname /dev/sdx1
+$ lvs
+$ lvcreate -L 200g -n newlv vgname
+```
+
+포맷
+```
+$ mkfs.ext4 /dev/mapper/vgname-newlv
+```
+
+마운트
+```
+$ mount /dev/mapper/vgname-newlv /newfolder
+$ vi /etc/fstab
+해당 내용 추가
+```
