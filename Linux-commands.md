@@ -60,3 +60,8 @@ cat <filename> | uniq
 ```
 sort <filename> | uniq
 ```
+
+# crontab
+- 현재 설정된 내용을 `crontab -e`로 확인 가능
+- 해당 계정으로 cron job을 추가
+- 추가된 내용은 /var/spool/cron에서 확인 가능
