@@ -56,7 +56,7 @@ http {
 }
 ```
 
-308 redirect (Request Method 유지)
+308 redirect (Request Method 유지, Win 7 + IE일 경우 미지원)
 ```
     return 308 https://$host$request_uri;
 ```
