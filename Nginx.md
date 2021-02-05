@@ -43,3 +43,19 @@ server {
   }
   access_log /var/log/nginx/u.access.log main;
 }
+
+### Http to Https Redirect
+301 redirect (Request를 모두 Get으로 변경함)
+```
+http {
+  server {
+    listen 80;
+    return 301 https://$host$request_uri;
+  }
+}
+```
+
+308 redirect (Request Method 유지)
+```
+    return 308 https://$host$request_uri;
+```
