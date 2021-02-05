@@ -65,3 +65,7 @@ sort <filename> | uniq
 - 현재 설정된 내용을 `crontab -e`로 확인 가능
 - 해당 계정으로 cron job을 추가
 - 추가된 내용은 /var/spool/cron에서 확인 가능
+- 크론 로그는 /var/log/cron으로 확인 가능
+- (CentOS 기준) `systemctl status crond`로 서비스 상태 확인
+- 계정 단위로 설정된 cron job이 정상 동작하지 않는 경우, 로그 확인
+  - Command not found일 경우, `crontab -e`에 PATH를 추가 (ex. PATH=/usr/local/bin:/usr/bin)
