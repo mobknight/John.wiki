@@ -43,6 +43,7 @@ server {
   }
   access_log /var/log/nginx/u.access.log main;
 }
+```
 
 ### Http to Https Redirect
 301 redirect (Request를 모두 Get으로 변경함)
