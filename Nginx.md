@@ -60,3 +60,27 @@ http {
 ```
     return 308 https://$host$request_uri;
 ```
+
+### `connect() failed (No route to host)`
+```
+[error] 77#0: *856 connect() failed (113: No route to host) while connecting to upstream, client: 10.255.104.23, server: , request: "GET / HTTP/1.1"...
+```
+- NGINX는 DNS resolution을 nginx.conf 로드시(기동/재기동)에만 수행. 요청이 있을 때마다 수행하지 않음.
+- AWS ELB 사용시나 TAS for VM (CloudFoundry)의 컨테이너 네트워킹 사용시 등 IP 변경이 잦은 경우 문제 발생
+- nginx를 재기동(혹은 nginx 컨테이너를 재기동)하면 DNS resolution을 다시 수행하므로 문제가 일시적으로 해결되나, 영구적인 해결책은 아님
+- 아래 설정을 통해 nginx에서 request시마다 DNS resolution 수행하도록 변경해야 함
+
+nginx.conf
+```
+server {
+    ...
+    resolver 127.0.0.1 valid=10s;
+    set $backend "http://dynamic.example.com:80";
+    proxy_pass $backend;
+    ...
+}
+```
+
+- `resolver`는 DNS 서버 IP를 입력 (default로 UDP 53번 포트 사용)
+- `resolver`의 `valid` 패러미터는 해당 DNS 서버의 TTL (Time to Live)보다 낮게 설정하여, DNS의 IP가 변경되어도 문제가 없도록 설정
+- `set`을 통해 변수로 선언하고 `proxy_pass`할 경우에는 해당 DNS를 lookup함
