@@ -61,7 +61,7 @@ http {
     return 308 https://$host$request_uri;
 ```
 
-### `connect() failed (No route to host)`
+### connect() failed (No route to host)
 ```
 [error] 77#0: *856 connect() failed (113: No route to host) while connecting to upstream, client: 10.255.104.23, server: , request: "GET / HTTP/1.1"...
 ```
@@ -84,3 +84,4 @@ server {
 - `resolver`는 DNS 서버 IP를 입력 (default로 UDP 53번 포트 사용)
 - `resolver`의 `valid` 패러미터는 해당 DNS 서버의 TTL (Time to Live)보다 낮게 설정하여, DNS의 IP가 변경되어도 문제가 없도록 설정
 - `set`을 통해 변수로 선언하고 `proxy_pass`할 경우에는 해당 DNS를 lookup함
+- 변수 선언으로 인해 `invalid URL prefix` 에러 발생시 아래 설정을 적용
