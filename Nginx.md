@@ -66,7 +66,7 @@ http {
 [error] 77#0: *856 connect() failed (113: No route to host) while connecting to upstream, client: 10.255.104.23, server: , request: "GET / HTTP/1.1"...
 ```
 - NGINX는 DNS resolution을 nginx.conf 로드시(기동/재기동)에만 수행. 요청이 있을 때마다 수행하지 않음.
-- AWS ELB 사용시나 TAS for VM (CloudFoundry)의 컨테이너 네트워킹 사용시 등 IP 변경이 잦은 경우 문제 발생
+- AWS ELB 사용시나 TAS for VM (CloudFoundry)의 컨테이너 네트워킹 사용시 등 IP 변경이 잦은 경우 상기한 문제 발생 (브라우저에서는 502 bad gateway)
 - nginx를 재기동(혹은 nginx 컨테이너를 재기동)하면 DNS resolution을 다시 수행하므로 문제가 일시적으로 해결되나, 영구적인 해결책은 아님
 - 아래 설정을 통해 nginx에서 request시마다 DNS resolution 수행하도록 변경해야 함
 
