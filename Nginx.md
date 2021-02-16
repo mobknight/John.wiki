@@ -84,4 +84,14 @@ server {
 - `resolver`는 DNS 서버 IP를 입력 (default로 UDP 53번 포트 사용)
 - `resolver`의 `valid` 패러미터는 해당 DNS 서버의 TTL (Time to Live)보다 낮게 설정하여, DNS의 IP가 변경되어도 문제가 없도록 설정
 - `set`을 통해 변수로 선언하고 `proxy_pass`할 경우에는 해당 DNS를 lookup함
-- 변수 선언으로 인해 `invalid URL prefix` 에러 발생시 아래 설정을 적용
+- `rewrite`와 변수 동시 사용으로 인해 `invalid URL prefix` 에러 발생시 아래 설정 형태로 적용
+```
+location /some/path/ {
+  resolver        1.2.3.4;
+  set $proxy_root  "other.host/foo";
+  if ($request_uri ~* "/some/path(/.*$)") {
+      set  $path_remainder  $1;
+  }
+  proxy_pass       http://$proxy_root$path_remainder;
+}
+```
