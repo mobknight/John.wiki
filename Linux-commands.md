@@ -69,3 +69,13 @@ sort <filename> | uniq
 - (CentOS 기준) `systemctl status crond`로 서비스 상태 확인
 - 계정 단위로 설정된 cron job이 정상 동작하지 않는 경우, 로그 확인
   - Command not found일 경우, `crontab -e`에 PATH를 추가 (ex. PATH=/usr/local/bin:/usr/bin)
+
+# rsync, scp
+- 원격지로 파일 복사
+- `rsync`와 `scp` 모두 22번 포트 (ssh) 사용하며, rsync는 873을 사용하는 경우도 있음. 데몬 확인 필요
+- `rsync`의 archive mod(`a` 옵션)을 통해 권한, 변경일자 등을 모두 유지한 채로 증분 복제하는 것이 가장 간편
+- `scp -R`로 recursive 복제 가능
+```
+$ rsync -avz <SOURCE> ID@IP:PATH
+$ scp -R <SOURCE> ID@IP:PATH
+```
