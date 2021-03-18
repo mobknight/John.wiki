@@ -1,5 +1,33 @@
 # Examples
 
+### SSL Passthrough
+- HTTP request를 받을 경우, nginx에서 TLS Termination을 수행하므로 SSL 암호화된 트래픽이 Passthrough 될 수 없음
+- 따라서 stream 모듈에서 upstream 절과 server 절을 통해 아래와 같이 **TCP Loadbalancing**하는 구조 형성
+
+```
+stream {
+    upstream kblife {
+        server <TARGET IP #1>:443 max_fails=3 fail_timeout=10s;
+        server <TARGET IP #2>:443 max_fails=3 fail_timeout=10s;
+    }
+
+    server {
+        listen 443;
+        proxy_pass kblife;
+    }
+}
+
+http {
+    server {
+        listen 80;
+        return 308 https://$host$request_uri;
+        client_header_buffer_size 64k;
+        large_client_header_buffers 4 64;
+        client_max_body_size 5m;
+    }
+}
+```
+
 ### 하나의 Nginx에서 여러 서버로 proxy_pass
 - 아래 내용을 `conf.d/` 하위에 별도 conf 파일로 작성하고 `nginx.conf`의 `http` 블럭 안에서 include하거나, nginx.conf의 http 블럭 안에 직접 입력
 
