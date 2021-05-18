@@ -11,6 +11,14 @@ set ruler         " 가장 아래 줄에 라인/컬럼 수 표시
 set backspace=indent,eol,start   " 백스페이스 설정
 ```
 
+## 파일 마지막에 자동 `\n` 제거하기
+```
+vi -b <filename>
+:set noeol
+:wq
+```
+- `vi -b`는 바이너리 모드 실행
+
 # 이전 커맨드 다시 쓰기
 - 방법 1. 위 화살표로 불러다가 쓰기
 - 방법 2. history 커맨드 활용 (history | grep도 가능)
