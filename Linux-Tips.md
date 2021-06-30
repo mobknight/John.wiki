@@ -5,6 +5,7 @@
 set nocompatible  " 화살표 이동 가능하도록 설정
 set autoindent    " 자동 Indent
 set smartindent   " 스마트 Indent
+set expandtab     " 탭 대신 스페이스바 (공백) 사용
 set tabstop=4     " 탭 키를 4칸 공백으로 설정
 set shiftwidth=4  " Shiftwidth를 4칸으로 설정
 set ruler         " 가장 아래 줄에 라인/컬럼 수 표시
