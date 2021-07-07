@@ -70,3 +70,6 @@ $ mount /dev/mapper/vgname-newlv /newfolder
 $ vi /etc/fstab
 해당 내용 추가
 ```
+
+## 파일시스템 확장
+링크 참고 : https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=hanajava&logNo=220782712559
