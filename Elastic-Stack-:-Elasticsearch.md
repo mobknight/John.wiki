@@ -81,7 +81,7 @@
 
 # Discovery and Cluster Formating
 ### Discovery
-#### 공식문서
+#### 공식문서 기준
 마스터를 알 수 없을 때, 즉 하나의 노드가 방금 실행되었거나 이전 마스터에 장애가 발생했을 때 노드들이 서로를 찾는 프로세스. 마스터 노드가 발견되거나 새로운 마스터 노드가 선출될 때까지 동작함.
 1. 각 노드는 seed hosts providers에 명시된 주소에 연결하고, 마스터가 될 수 있는(master-eligible) 노드인지 확인함
    - seed hosts provider는 세팅 베이스와 파일 베이스가 있으며, 세팅 베이스는 `discovery.seed_hosts` 세팅에서 리스트를 확인.
@@ -91,7 +91,7 @@
 - 해당 노드가 master-eligible이 아닌 경우, 선출된 마스터 노드를 찾을 때까지 이 행동을 반복. 선출된 마스터 노드를 찾지 못하면 `discovery.find_peers_interval`의 설정에 따라 특정 인터벌 후 반복 (디폴트 1초)
 - 해당 노드가 master-eligible인 경우, 선출된 마스터 노드를 찾거나, 혹은 선출을 완료할 수 있는 충분한 숫자의 master-eligible 노드를 찾을 때까지 이 행동을 반복.
 
-#### 가이드북
+#### 가이드북 기준
 노드가 최초 실행될 때 같은 서버, 혹은 `discovery.seed_hosts`에 설정된 다른 노드들을 찾아 클러스터로 바인딩하는 과정
 1. 설정에 있는 리스트 주소 순서대로 노드 있는지 확인
    - 노드가 있으면 `cluster.name` 확인하고, 일치하면 같은 클러스터로 바인딩하고 끝
