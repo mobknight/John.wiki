@@ -42,10 +42,36 @@
 - `jvm.options` : 엘라스틱서치 JVM 설정
 - `log4j2.properties` : 엘라스틱서치 로그 설정
 
-### `elasticsearch.yml`
-- 아래와 같은 YAML 포맷
-```
-path:
-    data: /var/lib/elasticsearch
-    logs: /var/log/elasticsearch
-```
+### 설정 방법
+- 현재 동작 중인 클러스터 단위 동적 세팅은 cluster update settings API를 통해 할 수 있음.
+- 로컬 노드는 엘라스틱서치가 동작하고 있지 않은 경우에 한하여 `elasticsearch.yml`을 수정하여 할 수 있음.
+- 동일 설정을 여러 방식으로 할 경우, `Transient` → `Persistent` → `elasticsearch.yml` → 디폴트값 순으로 설정이 먹음.
+- **`elasticsearch.yml`은 로컬 설정에만 사용하고, API를 통해서 클러스터 레벨에서 동적으로 세팅을 하는 것이 베스트라고 함. (노드별로 다르게 설정되는 것을 방지)**
+
+### 중요 설정
+- `path` : 데이터와 로그가 쌓이는 디렉토리 위치 지정
+  - 필요할 경우 data 위치를 여러 개 지정 가능 (yml에서 리스트 형태로) : 7.13에서 deprecated됨. 디스크 공간이 더 필요하면 그냥 노드를 늘리세여.
+- `cluster.name` : 클러스터 이름. 디폴트는 elasticsearch. 노드는 설정된 클러스터 이름 기준으로 클러스터에 붙으므로 동일한 이름을 여기저기 사용 불가.
+- `node.name` : 노드 이름. 디폴트는 호스트네임이며, `elasticsearch.yml` 파일 수정을 통해 변경 가능.
+- `network.host` : 기본은 루프백(127.0.0.1, [::1])이나, 한 서버에 디플로이/테스트할때 사용하는 설정임. 운영에서는 바꿔야 함.
+  - :warning: 이거 바꾸는 순간 엘라스틱서치는 현재 상태가 production이라고 인식하고 설정에 문제 있으면 익셉션이 뜸.
+  - https://www.elastic.co/guide/en/elasticsearch/reference/current/system-config.html#dev-vs-prod 참조
+- `discovery.seed_hosts` : 다중 서버로 구성된 경우, 해당 서버들의 IP나 도메인을 입력.
+  - https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-discovery-hosts-providers.html 참조
+- `cluster.initial_master_nodes` : 
+  - 엘라스틱서치 클러스터를 처음 실행할 경우 **cluster bootstrapping` 스텝이 실행되어 마스터가 될 수 있는 노드들을 찾으며, 이 노드들의 vote가 최초 1회 선거에 카운팅됨. (쿼럼)
+  - 이걸 자동으로 하는 게 안전하지 않으므로 처음에는 이 설정을 넣어 줌. (:warning: 최초 1회 쿼럼 끝나면 빼야한다고 하는구만)
+  - https://www.elastic.co/guide/en/elasticsearch/reference/current/modules-discovery-quorums.html 참조
+- 힙 사이즈는 디폴트가 자동 설정이며, 운영 환경에서는 디폴트를 권장. (번들되어 있는 JDK가 있어야 하며, 없으면 Java 14나 그 이후 버전의 JRE 필요)
+- 힙 덤프는 디폴트로 데이터 디렉토리에 떨어짐. jvm.options 파일에서 `-XX:HeapDumpPath=` 값을 수정해서 바꿀 수 있음.
+- 가비지콜렉션 로그는 디폴트로 최대 2GB까지 쌓이며 바꿀 수 있음. ($ES_HOME/config/jvm.options.d/gc.options를 만들고 옵션 넣어서...)
+- 임시 파일 디렉토리 설정해 줘야 함. $ES_TMPDIR. 퍼미션은 600.
+
+### 백업
+- **클러스터 백업 최선의 방법은 스냅샷 남기기임**
+- 파일시스템 레벨 백업한 데이터를 리스토어하는 방식은 존재하지 않음. 모든 파일을 복구한다고 해도 없어진 파일이나 데이터 inconsistency로 인한 에러가 뜰 수 있음.
+
+### 중략
+- 세부 설정은 너무 많으니 생략. 그냥 읽어보기만 할 것.
+***
+
