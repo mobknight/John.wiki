@@ -1,5 +1,9 @@
+# 기능
+
+
+
 # 설치/구성
-### 설치 방식
+## 설치 방식
 - Elasticsearch와 동일하게 `tar.gz`, `zip`, `deb`, `rpm`, 도커 이미지 등을 모두 지원
 - 바이너리 다운로드 및 실행 :
 ```
@@ -9,9 +13,9 @@ tar -xzf kibana-7.15.0-linux-x86_64.tar.gz
 cd kibana-7.15.0-linux-x86_64/
 ./bin/kibana
 ```
-기본적으로 foreground로 동작하며, 로그는 stdout으로 떨어짐. 
+바이너리로 설치한 놈은 기본적으로 foreground로 동작하며, 로그는 stdout으로 떨어짐.
 
-### 설정
+## 설정
 기동시 `kibana.yml` 파일에서 설정을 읽어서 적용함.
 - 설치 방법에 따라 설정 파일 위치가 달라지는데, 바이너리 아카이브로 설치한 경우 `$KIBANA_HOME/config`, 패키지 매니저로 설치한 경우 `/etc/kibana`가 기본 위치임.
 - 환경변수 `KBN_PATH_CONF`의 값에 따라 컨피그 파일 위치 변경 가능
