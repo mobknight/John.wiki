@@ -42,7 +42,7 @@ cd kibana-7.15.0-linux-x86_64/
 |ops.cGroupOverrides.*:|cgroup 관련 설정?||
 |savedObjects.maxImportExportSize:|임포트/익스포트할 수 있는 저장된 오브젝트 갯수. 메모리 저장 공간이 충분하다고 생각할 때만 올릴 것.|10000|
 |savedObjects.maxIOmportPayloadBytes:|임포트 가능한 저장된 오브젝트의 최대 바이트 크기.|262314400|
-|server.basePath:|앞단에 Proxy를 두는 구성인 경우, 키바나 마운트 경로 지정하는 옵션. 슬래쉬(/)로 끝날 수 없음.||
+|server.basePath:|앞단에 Proxy를 두는 구성인 경우, 키바나 마운트 경로(?) 지정하는 옵션. 슬래쉬(/)로 끝날 수 없음.||
 |server.publicBaseUrl:|엔드유저가 키바나를 접속하는 퍼블릭 URL(?). 프로토콜, 호스트네임(as in uri), 포트(80/443이 아닌 경우), server.basePath(설정시) 포함. 슬래쉬로 끝날 수 없음||
 |server.compression.enabled:|응답시 HTTP 압축 여부|true|
 |server.compression.referrerWhitelist:|신뢰할 수 있는 호스트네임 목록 특정하기. 이 설정에 따라 Referer 헤더별로 HTTP 압축을 사용할지 여부를 결정하게 되며, server.compression.enabled: false인 경우 동작하지 않을 수 있음.|none|
@@ -54,3 +54,10 @@ cd kibana-7.15.0-linux-x86_64/
 |server.maxPayload:|서버로 들어오는 리퀘스트 페이로드의 최대 바이트 수.|1048576|
 |server.name:|이 키바나 인스턴스를 나타내는 human-readable 이름|"your-hostname"|
 |server.port:|키바나 서버 포트|5601|
+|server.requestId.*:|X-Opaque-Id 헤더 관련 설정.||
+|server.socketTimeout:|이거 지나면 소켓 닫음.|"120000"|
+|server.ssl.*:|키바나 SSL 인증서 관련 설정. 엘라스틱서치 SSL 인증서와 사용하는 놈은 똑같은듯.||
+|server.uuid:|키바나 인스턴스의 유니크 ID||
+|server.xsrf.*:|크로스사이트 레퍼런스 관련 설정||
+|telemetry.optIn:|텔레메트리 데이터를 엘라스틱으로 보낼지 설정. 아마 false 해야할 듯.|true|
+|telemetry.enabled:|텔레메트리 enable 옵션. 끄자. 엘라스틱한테 데이터 왜 보내줌.|true|
