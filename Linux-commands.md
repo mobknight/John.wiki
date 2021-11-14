@@ -79,3 +79,6 @@ sort <filename> | uniq
 $ rsync -avz <SOURCE> ID@IP:PATH
 $ scp -R <SOURCE> ID@IP:PATH
 ```
+
+# ab
+- 벤치마킹 툴 (apache benchmark의 약자)
