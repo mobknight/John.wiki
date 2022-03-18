@@ -67,4 +67,23 @@ services:
 ### `.drone.yml`
 - Gitlab CI의 `.gitlab-ci.yml`과 동일한 CI/CD 설정 파일
 - 해당 리파지토리의 루트 경로에 있어야 함
+- 도커 이미지 리파지토리를 어딘가에 설정할 수 있을 것으로 추정. 일단 없는 이미지는 죄다 Docker hub에서 pull함
+- 문법은 다큐먼트 참조 (https://docs.drone.io/pipeline/overview/)
 
+예시
+```
+---
+kind: pipeline
+type: docker
+name: ma_this_is_pipeline
+
+steps:
+    - name: test1
+      image: alpine
+      commands:
+          - echo "hello world"
+    - name: test2
+      image: alpine
+      commands:
+          - echo "goodbye"
+```
