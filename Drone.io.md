@@ -10,6 +10,10 @@ sudo docker pull drone/drone-runner-docker:1
   - Name: `Drone`
   - Redirect URI: `http://192.168.0.128:2280/login`
   - Scope: `api`, `read_user`
+- 로컬 네트워크 설치인 경우, Admin 계정으로 아래 설정 점검
+  - Admin > Settings > Network > Outbound Request
+  - `Allow request to local network from system hooks` 체크
+  - Local IP Addresses and domain names that hooks and services may access 텍스트박스에 해당 IP 추가
 
 ### docker-compose.yml
 ```
@@ -53,7 +57,4 @@ services:
 ```
 
 ### 사용시 troubleshooting
-- 로컬 네트워크 설치인 경우 아래 설정 점검
-  - Gitlab Admin > Settings > Network > Outbound Request
-  - `Allow request to local network from system hooks` 체크
-  - Local IP Addresses and domain names that hooks and services may access 텍스트박스에 해당 IP 추가
+
