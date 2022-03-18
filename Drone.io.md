@@ -56,5 +56,15 @@ services:
             - DRONE_RUNNER_NAME=this-is-sparta
 ```
 
-### 사용시 troubleshooting
+---
+
+# 사용
+
+### Activate
+- Sync된 리파지토리들을 클릭하고 `Activate Repository`를 클릭
+- 자동으로 Integration 완료되며, push나 merge request가 들어오면 파이프라인이 동작함
+
+### `.drone.yml`
+- Gitlab CI의 `.gitlab-ci.yml`과 동일한 CI/CD 설정 파일
+- 해당 리파지토리의 루트 경로에 있어야 함
 
